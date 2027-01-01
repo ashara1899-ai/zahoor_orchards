@@ -20,6 +20,29 @@ const reception = "0306 6664749";
 const receptionHref = "tel:+923066664749";
 const directionsHref = "https://maps.google.com/?q=32.057880,73.659515";
 
+const hospitalStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Hospital",
+  "@id": "https://zahoororchards.com/ali-poly-clinic#hospital",
+  name: "Ali Poly Clinic",
+  url: "https://zahoororchards.com/ali-poly-clinic",
+  telephone: "+923066664749",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Zahoor Orchards",
+    addressLocality: "Hafizabad",
+    addressRegion: "Punjab",
+    addressCountry: "PK",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 32.057880,
+    longitude: 73.659515,
+  },
+  hasMap: directionsHref,
+  description: "Ali Poly Clinic at Zahoor Orchards, Hafizabad, offers laparoscopic and general surgery, orthopedic surgery, OPD consultations, 24/7 emergency service, digital laboratory, X-ray, physiotherapy, and patient amenities.",
+};
+
 const facilities = [
   { title: "Surgery", description: "Laparoscopic gynecological and general surgery, including gallbladder and hernia procedures, and orthopedic surgery." },
   { title: "Outpatient care", description: "OPD consultations, including specialist female doctors. Call reception for consultation schedules." },
@@ -63,6 +86,10 @@ const doctors = [
 export default function AliPolyClinicPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(hospitalStructuredData).replace(/</g, "\\u003c") }}
+      />
       <Navbar />
       <main className="min-h-screen bg-[#080b09] pt-[76px] text-white">
         <section className="relative overflow-hidden border-b border-[#d6b65f]/20">
