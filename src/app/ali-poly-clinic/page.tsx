@@ -45,8 +45,8 @@ const hospitalStructuredData = {
 
 const facilities = [
   { title: "Surgery", description: "Laparoscopic gynecological and general surgery, including gallbladder and hernia procedures, and orthopedic surgery." },
-  { title: "Outpatient care", description: "OPD consultations, including specialist female doctors. Call reception for consultation schedules." },
-  { title: "24/7 emergency service", description: "Emergency service available around the clock." },
+  { title: "Outpatient care", description: "OPD consultations, including specialist female doctors. Saturday to Thursday, 10am–4pm. OPD closed Friday." },
+  { title: "24/7 emergency service", description: "Emergency service available around the clock, including Fridays." },
   { title: "Diagnostics", description: "Digital laboratory and 500 mA X-ray facilities." },
   { title: "Rehabilitation & nutrition", description: "Physiotherapy and nutritionist-led dietary planning." },
   { title: "Patient amenities", description: "Private rooms, hospital pharmacy, in-house kitchen and patient meals, and lift access." },
@@ -171,8 +171,7 @@ export default function AliPolyClinicPage() {
               surgical and diagnostic services at its new location.
             </p>
             <p className="mt-5 text-lg leading-8 text-white/70">
-              For doctor availability, outpatient timings and appointments, please
-              call our reception.
+              OPD: Saturday to Thursday, 10am–4pm (closed Friday). Emergency care is available 24/7, including Fridays. For appointments and doctor availability, call our reception.
             </p>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
