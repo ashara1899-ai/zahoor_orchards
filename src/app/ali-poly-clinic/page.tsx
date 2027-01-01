@@ -3,18 +3,31 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Ali Poly Clinic | Doctors & Healthcare in Hafizabad",
+  title: "Ali Poly Clinic | Hospital & Healthcare in Hafizabad",
   description:
-    "Meet the medical team at Ali Poly Clinic, Zahoor Orchards, Hafizabad. General information and doctor profiles for patients and families.",
+    "Ali Poly Clinic has relocated to Zahoor Orchards, Hafizabad, with expanded surgical, diagnostic and patient-care facilities. Find directions and call reception.",
   alternates: { canonical: "/ali-poly-clinic" },
   openGraph: {
     title: "Ali Poly Clinic | Zahoor Orchards, Hafizabad",
     description:
-      "Learn about Ali Poly Clinic and meet its team of medical professionals in Hafizabad.",
+      "Find Ali Poly Clinic at its new location in Zahoor Orchards, Hafizabad. Explore hospital services and contact reception.",
     url: "/ali-poly-clinic",
     type: "website",
   },
 };
+
+const reception = "0306 6664749";
+const receptionHref = "tel:+923066664749";
+const directionsHref = "https://maps.google.com/?q=32.057880,73.659515";
+
+const facilities = [
+  { title: "Surgery", description: "Laparoscopic gynecological and general surgery, including gallbladder and hernia procedures, and orthopedic surgery." },
+  { title: "Outpatient care", description: "OPD consultations, including specialist female doctors. Call reception for consultation schedules." },
+  { title: "24/7 emergency service", description: "Emergency service available around the clock." },
+  { title: "Diagnostics", description: "Digital laboratory and 500 mA X-ray facilities." },
+  { title: "Rehabilitation & nutrition", description: "Physiotherapy and nutritionist-led dietary planning." },
+  { title: "Patient amenities", description: "Private rooms, hospital pharmacy, in-house kitchen and patient meals, and lift access." },
+];
 
 const doctors = [
   {
@@ -63,19 +76,26 @@ export default function AliPolyClinicPage() {
                 Ali <span className="text-[#e5ca83]">Poly Clinic</span>
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-white/70 md:text-xl">
-                Healthcare for individuals and families, with access to medical
-                professionals across general medicine, women’s health,
-                physiotherapy and orthopedic care.
+                41 years of healthcare service under the leadership of
+                Dr. Muzaffar Ali Sheikh, now at our expanded hospital in
+                Zahoor Orchards, Hafizabad.
               </p>
               <p className="mt-5 max-w-2xl leading-7 text-white/55">
-                Located at Zahoor Orchards, Hafizabad. Further clinic
-                information, timings and appointment details will be added
-                soon.
+                The former clinic building on Farooq-e-Azam Road is closed.
+                All services have moved to the new hospital. Expanded facilities
+                began on 1 January 2027.
               </p>
-              <a
-                href="#doctors"
-                className="mt-9 inline-flex items-center justify-center rounded-lg bg-[#e4bd59] px-7 py-4 font-bold text-[#17130a] transition hover:bg-[#f0d27f]"
-              >
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a href={directionsHref} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-lg bg-[#e4bd59] px-6 py-4 font-bold text-[#17130a] transition hover:bg-[#f0d27f]">
+                  Get Directions
+                </a>
+                <a href={receptionHref}
+                  className="inline-flex items-center justify-center rounded-lg border border-[#d6b65f]/60 px-6 py-4 font-bold text-[#e5ca83] transition hover:bg-[#d6b65f]/10">
+                  Call Reception · {reception}
+                </a>
+              </div>
+              <a href="#doctors" className="mt-5 inline-block font-semibold text-[#e5ca83] underline underline-offset-4">
                 Meet Our Doctors
               </a>
             </div>
@@ -93,13 +113,13 @@ export default function AliPolyClinicPage() {
                     Care with confidence
                   </p>
                   <p className="mt-3 max-w-xs text-sm leading-6 text-white/50">
-                    Clinic photographs and additional information coming soon.
+                    Now serving patients at our new hospital in Zahoor Orchards.
                   </p>
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   <div className="rounded-lg bg-white/5 p-4">
-                    <p className="text-lg font-bold text-[#e5ca83]">4</p>
-                    <p className="mt-1 text-xs text-white/60">Featured doctors</p>
+                    <p className="text-lg font-bold text-[#e5ca83]">24/7</p>
+                    <p className="mt-1 text-xs text-white/60">Emergency service</p>
                   </div>
                   <div className="rounded-lg bg-white/5 p-4">
                     <p className="text-lg font-bold text-[#e5ca83]">Hafizabad</p>
@@ -117,19 +137,24 @@ export default function AliPolyClinicPage() {
               About the clinic
             </p>
             <h2 className="mt-3 font-[var(--font-playfair)] text-3xl font-bold md:text-4xl">
-              Medical care across key specialties
+              Expanded hospital facilities
             </h2>
             <p className="mt-6 text-lg leading-8 text-white/70">
-              Ali Poly Clinic brings together doctors from a range of medical
-              specialties, helping patients and families find consultation for
-              general health concerns, women’s health, physical rehabilitation,
-              and bone and joint conditions.
+              As of 1 January 2027, Ali Poly Clinic offers expanded medical,
+              surgical and diagnostic services at its new location.
             </p>
             <p className="mt-5 text-lg leading-8 text-white/70">
-              This page is an introduction to the clinic and its doctors.
-              Clinic timings, consultation schedules, available facilities and
-              appointment arrangements will be published once confirmed.
+              For doctor availability, outpatient timings and appointments, please
+              call our reception.
             </p>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {facilities.map((facility) => (
+              <article key={facility.title} className="rounded-2xl border border-[#d6b65f]/20 bg-[#111813] p-6">
+                <h3 className="text-xl font-semibold text-[#e5ca83]">{facility.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-white/70">{facility.description}</p>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -185,16 +210,23 @@ export default function AliPolyClinicPage() {
             Ali Poly Clinic
           </p>
           <h2 className="mt-3 font-[var(--font-playfair)] text-3xl font-bold md:text-4xl">
-            More clinic information coming soon
+            Visit us at our new location
           </h2>
           <p className="mx-auto mt-4 max-w-2xl leading-7 text-white/65">
-            We are preparing additional information about clinic services,
-            doctor schedules, timings and appointments. Please check back soon
-            for updates.
+            The old clinic building is closed. For appointments, OPD schedules
+            and enquiries, contact our hospital reception at Zahoor Orchards.
           </p>
-          <p className="mt-8 text-sm text-white/50">
-            Zahoor Orchards, Hafizabad
-          </p>
+          <p className="mt-6 text-white/80">Zahoor Orchards, Hafizabad</p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <a href={directionsHref} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-lg bg-[#e4bd59] px-6 py-4 font-bold text-[#17130a] transition hover:bg-[#f0d27f]">
+              Get Directions
+            </a>
+            <a href={receptionHref}
+              className="inline-flex items-center justify-center rounded-lg border border-[#d6b65f]/60 px-6 py-4 font-bold text-[#e5ca83] transition hover:bg-[#d6b65f]/10">
+              Call Reception · {reception}
+            </a>
+          </div>
         </section>
       </main>
       <Footer />
